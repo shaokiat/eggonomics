@@ -34,7 +34,8 @@ migrations are not part of this; deploy them with the Supabase CLI.
 - Shared logic goes in `supabase/functions/_shared/` as plain TS (no Deno APIs) so `npm test` covers it.
 
 ## Design
-Mobile-first, 390px.
+Mobile-first, 390px. From `md` (768px) a sidebar replaces the bottom tabs; Week, Stores and Recipes have desktop
+layouts (pages mark themselves `data-wide`), other screens stay a phone-width column.
 - Palette ONLY: `cream` #F4EFE3 (bg), `paper` #FFFDF7 (cards), `ink` #1F2A26 (text, buttons),
   `green` #2F6B57 (accent), `sage` #DCE6DE (tints). Tailwind's default colours are disabled.
 - Fonts: Bricolage Grotesque (`font-heading`), Inter (body), IBM Plex Mono (`font-mono`, receipt).
