@@ -21,7 +21,7 @@ export default function Protein() {
   const rows = [...best.values()].sort((a, b) => b.value - a.value).slice(0, 6);
 
   return (
-    <div className="-mx-5 -mt-5 -mb-28 flex min-h-dvh flex-col gap-4 bg-ink px-5 pt-6 pb-28 text-cream">
+    <div className="-mx-5 -mt-5 -mb-28 flex min-h-screen-fit flex-col gap-4 bg-ink px-5 pt-6 pb-28 text-cream">
       <div className="space-y-1.5">
         <div className="text-xs font-semibold uppercase tracking-[1.2px] text-sage">At {STORE_NAMES[store]}</div>
         <h1 className="text-4xl font-extrabold leading-none tracking-tight">Most protein per dollar</h1>

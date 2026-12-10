@@ -20,7 +20,7 @@ function GoalsForm({ app, save }: { app: App; save: (a: App) => void }) {
 
   return (
     <form
-      className="-mx-5 -mt-5 -mb-28 flex min-h-dvh flex-col gap-4 bg-green px-5 pt-6 pb-6 text-paper"
+      className="-mx-5 -mt-5 -mb-28 flex min-h-screen-fit flex-col gap-4 bg-green px-5 pt-6 pb-6 text-paper"
       onSubmit={(e) => {
         e.preventDefault();
         save({ goals }); // new goals drop the old plan

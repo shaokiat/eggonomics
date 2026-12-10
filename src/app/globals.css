@@ -13,6 +13,26 @@
   --font-mono: var(--font-plex-mono);
 }
 
+/* desktop shows the phone layout, a bit bigger */
+:root {
+  --zoom: 1;
+}
+@media (min-width: 768px) {
+  :root {
+    --zoom: 1.2;
+  }
+  body {
+    zoom: var(--zoom);
+  }
+}
+/* one screen tall: zoom scales dvh too, so divide it back out */
+@utility h-screen-fit {
+  height: calc(100dvh / var(--zoom));
+}
+@utility min-h-screen-fit {
+  min-height: calc(100dvh / var(--zoom));
+}
+
 body {
   background: var(--color-cream);
   color: var(--color-ink);

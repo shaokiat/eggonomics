@@ -48,14 +48,6 @@ export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export const dayName = (i: number) => DAYS[i] ?? `+${i - 6}`;
 export const qty = (n: number, unit: "g" | "pc") => (unit === "g" ? `${Math.round(n)}g` : `${n}`);
 
-export const goalLabels = (g: Goals) => [
-  `${g.protein}g protein / day`,
-  `$${g.budget} / week`,
-  ...(g.vegetarian ? ["Vegetarian"] : []),
-  ...(g.noSeafood ? ["No seafood"] : []),
-  `${g.meals} meals`,
-];
-
 // what is already in the basket on the shopping list
 const NOTHING: string[] = [];
 export const useBasket = () => useStored("eggonomics-basket", NOTHING);

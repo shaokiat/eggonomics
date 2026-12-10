@@ -20,7 +20,7 @@ export function Title({ eyebrow, children }: { eyebrow?: ReactNode; children: Re
   return (
     <div className="space-y-1.5">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h1 className="text-3xl font-extrabold leading-[1.05] tracking-tight md:text-[40px]">{children}</h1>
+      <h1 className="text-3xl font-extrabold leading-[1.05] tracking-tight">{children}</h1>
     </div>
   );
 }

@@ -25,7 +25,7 @@ export default function Trip() {
   const otherSellsAll = plan.ids.every((id) => sellsAll(data, data.recipes.find((r) => r.id === id)!, other));
 
   return (
-    <div className="-mx-5 -mt-5 -mb-28 flex h-dvh flex-col gap-3.5 p-5">
+    <div className="-mx-5 -mt-5 -mb-28 flex h-screen-fit flex-col gap-3.5 p-5">
       <Back href="/" label="Back to week">
         <h1 className="text-2xl font-extrabold tracking-tight text-ink">{STORE_NAMES[plan.store]} list</h1>
         <span className="block text-[13px] font-normal">{plan.ids.length} meals · online prices as of {asOf}</span>
