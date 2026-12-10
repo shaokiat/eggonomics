@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ITEMS, RECIPES } from "../../../src/data/kitchen.ts";
-import { dishCost, eligible, pickPacks, planWeek, toProducts, week, type Data, type Goals, type ProductRow, type StoreId } from "./plan.ts";
+import { dishCost, eligible, pickPacks, proteinPerDollar, planWeek, toProducts, week, type Data, type Goals, type ProductRow, type StoreId } from "./plan.ts";
 
 // test shelf: every ingredient in 500 g (or 10 piece) packs at $2, except gaps listed here
 const missing: Record<StoreId, string[]> = { fairprice: [], shengsiong: ["gochujang", "fish"] };
@@ -70,4 +70,11 @@ test("per-serving prices are shares of the week's packs, so they never exceed it
   const used = w.lines.reduce((sum, l) => sum + (l.need / l.bought) * l.cost, 0);
   assert.ok(Math.abs(dishes - used) < 1e-9);
   assert.ok(dishes <= w.total);
+});
+
+test("protein per dollar ranks each source once, best value first", () => {
+  const rows = proteinPerDollar(data, "fairprice");
+  assert.equal(new Set(rows.map((r) => r.item)).size, rows.length);
+  assert.ok(rows.every((r, i) => i === 0 || r.grams <= rows[i - 1].grams));
+  assert.ok(proteinPerDollar(data, "fairprice", true).every((r) => !data.items[r.item].meat));
 });

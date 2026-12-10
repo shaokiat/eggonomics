@@ -34,10 +34,12 @@ migrations are not part of this; deploy them with the Supabase CLI.
 - Shared logic goes in `supabase/functions/_shared/` as plain TS (no Deno APIs) so `npm test` covers it.
 
 ## Design
-Mobile-first, 390px. Desktop shows the same phone layout, zoomed by `--zoom` in `globals.css` (user decision: no
-separate desktop layouts). For full-screen heights use `h-screen-fit` / `min-h-screen-fit`, not `dvh`.
+Mobile-first, 390px. The app screens (`src/app/(app)/`) show the same phone layout on desktop, zoomed by `--zoom`
+in `globals.css` (user decision: no separate desktop layouts). The exception is the home page `/`, a
+server-rendered 1200px landing page recorded for the Builder Day preview: no loading states, nothing hidden
+until scrolled. The week board is at `/week`. For full-screen heights use `h-screen-fit` / `min-h-screen-fit`, not `dvh`.
 - Palette ONLY: `cream` #F4EFE3 (bg), `paper` #FFFDF7 (cards), `ink` #1F2A26 (text, buttons),
-  `green` #2F6B57 (accent), `sage` #DCE6DE (tints). Tailwind's default colours are disabled.
+  `green` #2F6B57 (accent), `sage` #DCE6DE (tints), `muted` #5B6660. Tailwind's default colours are disabled.
 - Fonts: Bricolage Grotesque (`font-heading`), Inter (body), IBM Plex Mono (`font-mono`, prep times).
 - Signatures: week as stacked **tingkat** tiers; the trip screen is a tick-off shopping list (ticks kept in
   `localStorage`).

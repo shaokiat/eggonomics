@@ -71,6 +71,19 @@ export const eligible = (data: Data, goals: Pick<Goals, "vegetarian" | "noSeafoo
       }),
   );
 
+/** Protein sources at a store, best value first: grams of protein per $1 from each one's best pack. */
+export function proteinPerDollar(data: Data, store: StoreId, vegetarian = false) {
+  const best = new Map<string, { item: string; name: string; grams: number }>();
+  for (const p of data.products) {
+    const item = data.items[p.item];
+    const source = item.section === "Meat & seafood" || item.section === "Eggs & chilled" || p.item === "tuna";
+    if (p.store !== store || !source || (vegetarian && (item.meat || item.seafood))) continue;
+    const grams = ((item.unit === "g" ? p.size / 100 : p.size) * item.protein) / p.price;
+    if (grams > (best.get(p.item)?.grams ?? 0)) best.set(p.item, { item: p.item, name: p.name, grams });
+  }
+  return [...best.values()].sort((a, b) => b.grams - a.grams);
+}
+
 /** How much more than the cheapest basket we pay to leave less of a perishable behind. */
 const WASTE_PREMIUM = 1.25;
 

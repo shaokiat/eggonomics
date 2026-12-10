@@ -7,6 +7,7 @@
   --color-ink: #1f2a26;
   --color-green: #2f6b57;
   --color-sage: #dce6de;
+  --color-muted: #5b6660;
 
   --font-sans: var(--font-inter);
   --font-heading: var(--font-bricolage);
@@ -39,4 +40,9 @@ body {
 
 h1, h2 {
   font-family: var(--font-heading);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 2px;
 }
