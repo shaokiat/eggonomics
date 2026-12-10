@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { recipeProtein, sellsAll, SERVINGS, STORE_NAMES, week, type Data, type Recipe, type StoreId } from "../../../supabase/functions/_shared/plan.ts";
+import { recipeProtein, sellsAll, SERVINGS, STORE_NAMES, usedCost, week, type Data, type Recipe, type StoreId } from "../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
 import { money } from "@/lib/app";
 import { ALERT, card, CHECK, Icon, Title } from "../ui";
@@ -12,7 +12,7 @@ const STORES = ["shengsiong", "fairprice"] as StoreId[];
 const perServing = (data: Data, r: Recipe) =>
   Math.min(
     ...STORES.filter((s) => sellsAll(data, r, s)).map(
-      (s) => week(data, [r.id], s).lines.reduce((t, l) => t + (l.need / l.product.size) * l.product.price, 0) / SERVINGS,
+      (s) => usedCost(week(data, [r.id], s)) / SERVINGS,
     ),
   );
 

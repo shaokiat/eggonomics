@@ -29,7 +29,9 @@ export type Goals = {
   store: StoreId | "cheaper";
 };
 
-export type Line = { item: string; product: Product; packs: number; cost: number; need: number; left: number; wasted: boolean; days: number[] };
+export type Buy = { product: Product; packs: number };
+export type Basket = { buys: Buy[]; cost: number; bought: number };
+export type Line = Basket & { item: string; need: number; left: number; wasted: boolean; days: number[] };
 export type Week = { lines: Line[]; total: number; protein: number; wasted: number };
 
 export type ProductRow = {
@@ -69,7 +71,49 @@ export const eligible = (data: Data, goals: Pick<Goals, "vegetarian" | "noSeafoo
       }),
   );
 
-/** Merges the week's ingredients and picks the cheapest way to buy each. ids[n] is the dish for day n. */
+/** How much more than the cheapest basket we pay to leave less of a perishable behind. */
+const WASTE_PREMIUM = 1.25;
+
+/**
+ * Packs covering `need`, mixing up to two sizes. Staples: cheapest. Perishables: least left over
+ * among baskets costing at most WASTE_PREMIUM x the cheapest.
+ */
+// ponytail: two sizes per ingredient. A third rarely helps; use a knapsack if it ever does.
+export function pickPacks(products: Product[], need: number, keeps: boolean): Basket {
+  const bySize = new Map<number, Product>();
+  for (const p of products) if (p.price < (bySize.get(p.size)?.price ?? Infinity)) bySize.set(p.size, p);
+  const sizes = [...bySize.values()];
+
+  const baskets: Basket[] = [];
+  for (const a of sizes)
+    for (const b of sizes)
+      for (let n = 0; n <= Math.ceil(need / a.size); n++) {
+        const m = Math.max(0, Math.ceil((need - n * a.size) / b.size));
+        if (a === b && m > 0 && n > 0) continue; // same as buying one size
+        const buys = [{ product: a, packs: n }, { product: b, packs: m }].filter((x) => x.packs > 0);
+        baskets.push({ buys, cost: n * a.price + m * b.price, bought: n * a.size + m * b.size });
+      }
+
+  const cheapest = Math.min(...baskets.map((x) => x.cost));
+  const affordable = baskets.filter((x) => x.cost <= cheapest * (keeps ? 1 : WASTE_PREMIUM) + 1e-9);
+  return affordable.sort((x, y) => (keeps ? 0 : x.bought - y.bought) || x.cost - y.cost || x.bought - y.bought)[0];
+}
+
+// planWeek asks for the same quantities thousands of times
+const cache = new WeakMap<Product[], Map<string, Basket>>();
+function basket(data: Data, store: StoreId, item: string, need: number) {
+  const seen = cache.get(data.products) ?? new Map<string, Basket>();
+  cache.set(data.products, seen);
+  const key = `${store}|${item}|${need}`;
+  const hit = seen.get(key) ?? pickPacks(data.products.filter((p) => p.store === store && p.item === item), need, !!data.items[item].staple);
+  seen.set(key, hit);
+  return hit;
+}
+
+/** Price of just the amounts used, not the whole packs. */
+export const usedCost = (w: Week) => w.lines.reduce((sum, l) => sum + (l.need / l.bought) * l.cost, 0);
+
+/** Merges the week's ingredients and picks packs for each. ids[n] is the dish for day n. */
 export function week(data: Data, ids: string[], store: StoreId): Week {
   const need = new Map<string, { qty: number; days: number[] }>();
   let protein = 0;
@@ -87,17 +131,10 @@ export function week(data: Data, ids: string[], store: StoreId): Week {
   });
 
   const lines = [...need].map(([key, { qty, days }]): Line => {
-    // ponytail: one pack size per line. Mix sizes if real catalogues make this wasteful.
-    const options = data.products
-      .filter((p) => p.store === store && p.item === key)
-      .map((product) => {
-        const packs = Math.ceil(qty / product.size);
-        return { product, packs, cost: packs * product.price };
-      })
-      .sort((a, b) => a.cost - b.cost);
-    const best = options[0];
-    const left = best.packs * best.product.size - qty;
-    const wasted = !data.items[key].staple && left > best.product.size * 0.25;
+    const best = basket(data, store, key, qty);
+    const left = best.bought - qty;
+    const smallest = Math.min(...best.buys.map((x) => x.product.size));
+    const wasted = !data.items[key].staple && left > smallest * 0.25;
     return { item: key, ...best, need: qty, left, wasted, days };
   });
 
@@ -112,7 +149,7 @@ export function week(data: Data, ids: string[], store: StoreId): Week {
 /** Lower is better: money, then half-used perishables, then missing the goals. */
 const score = (w: Week, goals: Goals) =>
   w.total +
-  w.lines.reduce((s, l) => s + (l.wasted ? (l.left / l.product.size) * l.product.price : 0), 0) +
+  w.lines.reduce((s, l) => s + (l.wasted ? (l.left / l.bought) * l.cost : 0), 0) +
   3 * Math.max(0, goals.protein - w.protein) +
   5 * Math.max(0, w.total - goals.budget);
 

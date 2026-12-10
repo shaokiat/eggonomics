@@ -32,7 +32,7 @@ export default function Pantry() {
             <li key={l.item} className="flex items-center justify-between gap-2.5 border-sage py-2.5 not-first:border-t">
               <span>
                 <span className="block text-[15px] font-semibold">{item.label} · {qty(l.left, item.unit)}</span>
-                <span className="block text-xs text-ink/70">From {l.product.name}</span>
+                <span className="block text-xs text-ink/70">From {l.buys.map((b) => b.product.name).join(" + ")}</span>
               </span>
               {item.staple ? <Pill tone="sage">Keeps</Pill> : <Pill tone="green">Use in {item.keepsDays} days</Pill>}
             </li>

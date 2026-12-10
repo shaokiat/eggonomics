@@ -41,6 +41,8 @@ Mobile-first, 390px.
   Do not re-scrape unless asked.
 - Ingredient → product is a hand-reviewed list in `supabase/migrations/20261210000002_ingredient_map.sql`
   (`products.item`). No embeddings yet.
+- Packs: up to two sizes per ingredient; perishables take the least leftover within 25% of the cheapest.
+- Leftovers/pantry is low priority (user, Dec 2026): do not expand it.
 - Recipes and protein estimates are in `src/data/kitchen.ts`, not in the database yet.
 - Planning maths is `supabase/functions/_shared/plan.ts` (exhaustive search, no LLM).
 - A planned meal is one day's dish in 4 servings, eaten by one person that day.

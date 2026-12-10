@@ -37,13 +37,15 @@ export default function Trip() {
                 <h2 className="font-mono font-semibold uppercase tracking-wider">{section}</h2>
                 {lines.map((l) => (
                   <div key={l.item} className="space-y-1">
-                    <label className="flex min-h-7 items-center gap-2 has-checked:line-through has-checked:opacity-60">
-                      <input type="checkbox" />
-                      <span className="w-5 text-ink/70">{l.packs}x</span>
-                      <span className="min-w-0 flex-1">{l.product.name}</span>
-                      <span className="font-semibold">{money(l.cost)}</span>
-                    </label>
-                    {data.items[l.item].unit === "pc" && l.product.size > 1 && (
+                    {l.buys.map(({ product, packs }) => (
+                      <label key={product.size} className="flex min-h-7 items-center gap-2 has-checked:line-through has-checked:opacity-60">
+                        <input type="checkbox" />
+                        <span className="w-5 text-ink/70">{packs}x</span>
+                        <span className="min-w-0 flex-1">{product.name}</span>
+                        <span className="font-semibold">{money(packs * product.price)}</span>
+                      </label>
+                    ))}
+                    {data.items[l.item].unit === "pc" && (
                       <div className="flex flex-wrap gap-[3px] pl-12" aria-label={`${l.need} used, ${l.left} spare`} role="img">
                         {l.days.map((d, i) => <span key={i} className={`${dot} ${DOTS[d % 7]}`} />)}
                         {Array.from({ length: l.left }, (_, i) => <span key={`spare${i}`} className={`${dot} border-dashed`} />)}

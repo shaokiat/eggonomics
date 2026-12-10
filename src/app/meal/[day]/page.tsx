@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { recipeProtein, SERVINGS, week } from "../../../../supabase/functions/_shared/plan.ts";
+import { recipeProtein, SERVINGS, usedCost, week } from "../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../../data";
 import { dayName, money, qty, useApp } from "@/lib/app";
 import { Back, btnInk, btnLine, card, NoPlan, Pill, Title } from "../../ui";
@@ -17,7 +17,7 @@ export default function Meal() {
   if (!plan || !recipe) return <NoPlan />;
   const w = week(data, plan.ids, plan.store);
   const own = week(data, [recipe.id], plan.store);
-  const cost = own.lines.reduce((s, l) => s + (l.need / l.product.size) * l.product.price, 0) / SERVINGS;
+  const cost = usedCost(own) / SERVINGS;
 
   return (
     <>
@@ -40,7 +40,7 @@ export default function Meal() {
               <li key={l.item} className="flex justify-between gap-2.5 border-t border-sage py-2">
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold">{item.label} · {qty(l.need, item.unit)}</span>
-                  <span className="block text-xs text-ink/70">{l.product.name}</span>
+                  <span className="block text-xs text-ink/70">{l.buys.map((b) => b.product.name).join(" + ")}</span>
                 </span>
                 {others.length > 0 && (
                   <span className="whitespace-nowrap text-xs font-semibold text-green">

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ITEMS, RECIPES } from "../../../src/data/kitchen.ts";
-import { eligible, planWeek, toProducts, week, type Data, type Goals, type ProductRow, type StoreId } from "./plan.ts";
+import { eligible, pickPacks, planWeek, toProducts, week, type Data, type Goals, type ProductRow, type StoreId } from "./plan.ts";
 
 // test shelf: every ingredient in 500 g (or 10 piece) packs at $2, except gaps listed here
 const missing: Record<StoreId, string[]> = { fairprice: [], shengsiong: ["gochujang", "fish"] };
@@ -19,16 +19,26 @@ test("toProducts sizes by unit and drops unusable rows", () => {
   assert.deepEqual(out, [{ item: "egg", store: "fairprice", name: "x (6 S)", price: 1, size: 6 }]);
 });
 
-test("week merges ingredients and buys the cheapest whole packs", () => {
+const pack = (size: number, price: number) => ({ item: "egg", store: "fairprice" as const, name: `${size}`, price, size });
+const bought = (b: ReturnType<typeof pickPacks>) => b.buys.map((x) => `${x.packs}x${x.product.size}`).sort();
+
+test("pickPacks mixes sizes to leave less behind", () => {
+  const eggs = [pack(30, 4.95), pack(10, 2.7)];
+  assert.deepEqual(bought(pickPacks(eggs, 34, false)), ["1x10", "1x30"]); // not 2x30
+  assert.deepEqual(bought(pickPacks(eggs, 30, false)), ["1x30"]);
+  // pays a little more to leave nothing, but not a lot more
+  assert.deepEqual(bought(pickPacks([pack(1000, 4.95), pack(300, 2.55)], 600, false)), ["2x300"]);
+  assert.deepEqual(bought(pickPacks([pack(1000, 4.95), pack(300, 4)], 600, false)), ["1x1000"]);
+  // staples keep, so cheapest wins
+  assert.deepEqual(bought(pickPacks([pack(1000, 4.95), pack(300, 2.55)], 600, true)), ["1x1000"]);
+});
+
+test("week merges ingredients and buys whole packs", () => {
   const w = week(data, ["teriyaki", "hainanese"], "fairprice");
   const thigh = w.lines.find((l) => l.item === "thigh")!;
-  assert.deepEqual([thigh.need, thigh.packs, thigh.left, thigh.wasted], [1200, 3, 300, true]);
+  assert.deepEqual([thigh.need, thigh.bought, thigh.left, thigh.wasted], [1200, 1500, 300, true]);
   assert.equal(w.lines.find((l) => l.item === "rice")!.wasted, false);
-  assert.equal(w.total, w.lines.reduce((s, l) => s + l.packs * l.product.price, 0));
-
-  const bulk = { item: "thigh", store: "fairprice" as const, name: "bulk", price: 3, size: 2000 };
-  const cheaper = week({ ...data, products: [...data.products, bulk] }, ["teriyaki", "hainanese"], "fairprice");
-  assert.equal(cheaper.lines.find((l) => l.item === "thigh")!.product.name, "bulk");
+  assert.equal(w.total, w.lines.reduce((s, l) => s + l.cost, 0));
 });
 
 test("eligibility follows store stock and diet", () => {
