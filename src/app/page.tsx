@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { sellsAll, recipeProtein, SERVINGS, STORE_NAMES, usedCost, week, type StoreId } from "../../supabase/functions/_shared/plan.ts";
+import { sellsAll, recipeProtein, dishCost, STORE_NAMES, week, type StoreId } from "../../supabase/functions/_shared/plan.ts";
 import { useData } from "./data";
 import { dayName, money, useApp } from "@/lib/app";
 import { Receipt } from "./receipt";
@@ -72,7 +72,7 @@ export default function Week() {
         </svg>
         <ol className="space-y-1">
           {meals.map((r, i) => {
-            const cost = usedCost(week(data, [r.id], plan.store)) / SERVINGS;
+            const cost = dishCost(w, r);
             return (
               <li key={i}>
                 <Link href={`/meal/${i}`} className={`flex h-[60px] items-center gap-3 md:h-[76px] md:gap-4 md:px-5 rounded-t-[14px] rounded-b-[18px] border-[1.5px] border-t-[5px] border-ink px-3.5 ${TIERS[i % 3]}`}>

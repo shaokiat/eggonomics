@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ITEMS, RECIPES } from "../../../src/data/kitchen.ts";
-import { eligible, pickPacks, planWeek, toProducts, week, type Data, type Goals, type ProductRow, type StoreId } from "./plan.ts";
+import { dishCost, eligible, pickPacks, planWeek, toProducts, week, type Data, type Goals, type ProductRow, type StoreId } from "./plan.ts";
 
 // test shelf: every ingredient in 500 g (or 10 piece) packs at $2, except gaps listed here
 const missing: Record<StoreId, string[]> = { fairprice: [], shengsiong: ["gochujang", "fish"] };
@@ -61,4 +61,13 @@ test("planWeek stays fast and fills the week with many added recipes", () => {
   const copies = Array.from({ length: 40 }, (_, i) => ({ ...RECIPES[i % RECIPES.length], id: `custom-${i}` }));
   const ids = planWeek({ ...data, recipes: [...RECIPES, ...copies] }, { ...goals, meals: 10 }, "fairprice")!;
   assert.equal(new Set(ids).size, 10);
+});
+
+test("per-serving prices are shares of the week's packs, so they never exceed its total", () => {
+  const ids = ["teriyaki", "hainanese", "fried-rice"];
+  const w = week(data, ids, "fairprice");
+  const dishes = ids.reduce((sum, id) => sum + dishCost(w, RECIPES.find((r) => r.id === id)!) * 4, 0);
+  const used = w.lines.reduce((sum, l) => sum + (l.need / l.bought) * l.cost, 0);
+  assert.ok(Math.abs(dishes - used) < 1e-9);
+  assert.ok(dishes <= w.total);
 });

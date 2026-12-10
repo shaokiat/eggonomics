@@ -110,8 +110,19 @@ function basket(data: Data, store: StoreId, item: string, need: number) {
   return hit;
 }
 
-/** Price of just the amounts used, not the whole packs. */
-export const usedCost = (w: Week) => w.lines.reduce((sum, l) => sum + (l.need / l.bought) * l.cost, 0);
+/** One serving of a dish in a planned week: its share of the packs that week actually buys. */
+export const dishCost = (w: Week, r: Recipe) =>
+  Object.entries(r.uses).reduce((sum, [item, qty]) => {
+    const line = w.lines.find((l) => l.item === item)!;
+    return sum + (qty / line.bought) * line.cost;
+  }, 0) / SERVINGS;
+
+/** One serving of a dish outside any plan: amounts used, priced from the cheapest packs. */
+export const soloCost = (data: Data, r: Recipe, store: StoreId) =>
+  Object.entries(r.uses).reduce((sum, [item, qty]) => {
+    const { cost, bought } = pickPacks(data.products.filter((p) => p.store === store && p.item === item), qty, true);
+    return sum + (qty / bought) * cost;
+  }, 0) / SERVINGS;
 
 /** Merges the week's ingredients and picks packs for each. ids[n] is the dish for day n. */
 export function week(data: Data, ids: string[], store: StoreId): Week {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { recipeProtein, sellsAll, SERVINGS, STORE_NAMES, usedCost, week, type Data, type Recipe, type StoreId } from "../../../supabase/functions/_shared/plan.ts";
+import { recipeProtein, sellsAll, soloCost, STORE_NAMES, type Data, type Recipe, type StoreId } from "../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
 import { money, useApp, useRecipes } from "@/lib/app";
 import { RecipeForm } from "./recipe-form";
@@ -10,13 +10,8 @@ import { ALERT, btnInk, btnLine, card, CHECK, Icon, Pill, Title } from "../ui";
 
 const STORES = ["shengsiong", "fairprice"] as StoreId[];
 
-/** Cost of what the dish actually uses, at the cheapest store that sells all of it. */
-const perServing = (data: Data, r: Recipe) =>
-  Math.min(
-    ...STORES.filter((s) => sellsAll(data, r, s)).map(
-      (s) => usedCost(week(data, [r.id], s)) / SERVINGS,
-    ),
-  );
+/** Cheapest store that sells all of it. */
+const perServing = (data: Data, r: Recipe) => Math.min(...STORES.filter((s) => sellsAll(data, r, s)).map((s) => soloCost(data, r, s)));
 
 const FILTERS = {
   Vegetarian: (data: Data, r: Recipe) => !Object.keys(r.uses).some((k) => data.items[k].meat || data.items[k].seafood),
