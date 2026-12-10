@@ -8,7 +8,7 @@ import { dayName, money } from "@/lib/app";
 const DOTS = ["bg-green", "bg-green/70", "bg-green/40", "bg-paper", "bg-ink", "bg-ink/60", "bg-sage"];
 const dot = "size-[13px] rounded-full border border-ink";
 
-export function Receipt({ plan, as: Heading = "h2" }: { plan: { store: StoreId; ids: string[] }; as?: "h1" | "h2" }) {
+export function Receipt({ plan }: { plan: { store: StoreId; ids: string[] } }) {
   const { data, asOf } = useData();
   const w = week(data, plan.ids, plan.store);
   const servings = plan.ids.length * SERVINGS;
@@ -17,7 +17,7 @@ export function Receipt({ plan, as: Heading = "h2" }: { plan: { store: StoreId; 
     <div>
       <div className="space-y-2.5 rounded-t-md bg-paper px-4 pt-4 pb-3.5 font-mono text-xs">
         <div className="text-center">
-          <Heading className="font-heading text-xl font-extrabold uppercase tracking-wide">{STORE_NAMES[plan.store]} trip</Heading>
+          <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide">{STORE_NAMES[plan.store]} trip</h2>
           <div className="text-ink/70">{plan.ids.length} meals · online prices, {asOf}</div>
         </div>
 
@@ -29,12 +29,11 @@ export function Receipt({ plan, as: Heading = "h2" }: { plan: { store: StoreId; 
               {lines.map((l) => (
                 <div key={l.item} className="space-y-1">
                   {l.buys.map(({ product, packs }) => (
-                    <label key={product.size} className="flex min-h-7 items-center gap-2 has-checked:line-through has-checked:opacity-60">
-                      <input type="checkbox" />
+                    <div key={product.size} className="flex min-h-7 items-center gap-2">
                       <span className="w-5 text-ink/70">{packs}x</span>
                       <span className="min-w-0 flex-1">{product.name}</span>
                       <span className="font-semibold">{money(packs * product.price)}</span>
-                    </label>
+                    </div>
                   ))}
                   {data.items[l.item].unit === "pc" && (
                     <div className="flex flex-wrap gap-[3px] pl-12" aria-label={`${l.need} used, ${l.left} spare`} role="img">
