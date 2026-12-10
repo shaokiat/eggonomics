@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Goals } from "../../../../supabase/functions/_shared/plan.ts";
 import { useApp, type App } from "@/lib/app";
+import { Egg } from "../../egg";
 
 const chip = "rounded-xl border-[1.5px] border-paper text-sm font-semibold aria-pressed:bg-paper aria-pressed:text-ink";
 const heading = "mb-2 text-xs font-semibold uppercase tracking-[1.2px] text-paper/80";
@@ -27,7 +28,10 @@ function GoalsForm({ app, save }: { app: App; save: (a: App) => void }) {
         router.push("/compare");
       }}
     >
-      <div className="font-heading text-[26px] font-extrabold">eggonomics</div>
+      <div className="flex items-center gap-2 font-heading text-[26px] font-extrabold">
+        <Egg />
+        eggonomics
+      </div>
       <div className="space-y-1.5">
         <h1 className="text-[34px] font-extrabold leading-none tracking-tight">What are we packing this week?</h1>
         <p className="text-sm text-paper/80">Set your own targets. We plan the meals, the trip and the leftovers.</p>

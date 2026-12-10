@@ -4,6 +4,7 @@ import Link from "next/link";
 import { sellsAll, recipeProtein, dishCost, STORE_NAMES, week, type StoreId } from "../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
 import { dayName, money, useApp } from "@/lib/app";
+import { Egg } from "../../egg";
 import { card, Eyebrow, NoPlan, Title } from "../ui";
 
 const TIERS = ["bg-green text-paper", "bg-paper", "bg-sage"];
@@ -27,7 +28,10 @@ export default function Week() {
   return (
     <>
       <div className="flex items-center justify-between">
-        <Link href="/goals" className="font-heading text-[26px] font-extrabold text-green" aria-label="eggonomics: change goals">eggonomics</Link>
+        <Link href="/goals" className="flex items-center gap-2 font-heading text-[22px] font-extrabold text-green" aria-label="eggonomics: change goals">
+          <Egg />
+          eggonomics
+        </Link>
         <div className="flex gap-0.5 rounded-full bg-sage p-1" role="group" aria-label="Store">
           {(["shengsiong", "fairprice"] as StoreId[]).map((store) => (
             <button
@@ -36,7 +40,7 @@ export default function Week() {
               // same dishes, other store's prices: only if it sells everything
               disabled={!meals.every((r) => sellsAll(data, r, store))}
               onClick={() => save({ goals, plan: { ...plan, store } })}
-              className="h-9 rounded-full px-3 text-xs font-semibold aria-pressed:bg-ink aria-pressed:text-cream disabled:opacity-40"
+              className="h-9 whitespace-nowrap rounded-full px-3 text-xs font-semibold aria-pressed:bg-ink aria-pressed:text-cream disabled:opacity-40"
             >
               {STORE_NAMES[store]}
             </button>

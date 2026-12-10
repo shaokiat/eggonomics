@@ -3,6 +3,7 @@ import Link from "next/link";
 import { STORE_NAMES } from "../../supabase/functions/_shared/plan.ts";
 import { summarise, type Home } from "@/lib/home";
 import { loadProducts } from "@/lib/products";
+import { Egg } from "./egg";
 
 // shown only if Supabase cannot be reached: the real figures from the 10 Dec scrape
 const FALLBACK: Home = {
@@ -44,15 +45,6 @@ const BTN = "inline-flex min-h-12 items-center justify-center rounded-[14px] px-
 const EYEBROW = "text-xs font-semibold uppercase tracking-[1.4px]";
 const H2 = "text-3xl font-extrabold leading-tight tracking-tight md:text-4xl";
 
-function Egg({ className }: { className: string }) {
-  return (
-    <svg viewBox="0 0 20 24" className={className} aria-hidden="true">
-      <path d="M10 1C5 1 1.5 8.5 1.5 14a8.5 8.5 0 0 0 17 0C18.5 8.5 15 1 10 1z" fill="#2F6B57" />
-      <circle cx="10" cy="15" r="3.4" fill="#F4EFE3" />
-    </svg>
-  );
-}
-
 const STEPS = [
   ["Set your goal", "Protein a day, budget a week, how many meals, and anything you do not eat."],
   ["Pick one store", "See the same goal priced at Sheng Siong and FairPrice. One trip, no second stop."],
@@ -70,7 +62,7 @@ export default async function Landing() {
     <div className="overflow-x-clip">
       <header className={`${WRAP} flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-5 md:gap-x-6`}>
         <Link href="/" className="flex items-center gap-2 font-heading text-[22px] font-extrabold text-green md:text-[26px]">
-          <Egg className="h-7 w-6" />
+          <Egg />
           eggonomics
         </Link>
         <nav aria-label="Site" className="order-last flex w-full justify-between gap-6 text-sm font-semibold md:order-none md:ml-auto md:w-auto">
@@ -85,7 +77,9 @@ export default async function Landing() {
         <section className={`${WRAP} ${SPLIT} items-center gap-12 py-8 md:py-14`}>
           <div className="space-y-6">
             <p className={`${EYEBROW} text-green`}>For meal preppers in Singapore</p>
-            <h1 className="text-balance text-5xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">A week of protein. One supermarket trip.</h1>
+            <h1 className="text-[40px] font-extrabold leading-[1.05] tracking-tight md:text-[50px]">
+              <span className="block">A week of protein.</span> <span className="block text-balance">One supermarket trip.</span>
+            </h1>
             <p className="max-w-[46ch] text-lg text-muted">
               Set your protein goal and budget. Eggonomics plans the week from real Sheng Siong and FairPrice prices, and uses up the packs you buy.
             </p>
