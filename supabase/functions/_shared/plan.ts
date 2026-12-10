@@ -122,19 +122,32 @@ function* combos<T>(pool: T[], k: number, start = 0): Generator<T[]> {
     for (const rest of combos(pool, k - 1, i + 1)) yield [pool[i], ...rest];
 }
 
-/** Tries every set of dishes and keeps the best. Repeats dishes only when the pool is too small. */
+/** Tries every set of dishes and keeps the best, or picks one at a time when there are too many sets. Repeats dishes only when the pool is too small. */
 export function planWeek(data: Data, goals: Goals, store: StoreId): string[] | null {
   const ids = eligible(data, goals, store).map((r) => r.id);
   if (!ids.length) return null;
-  // ponytail: exhaustive, fine to ~20 recipes. Beyond that, search greedily or shortlist first.
   const repeats = Math.ceil(goals.meals / ids.length);
   const fixed = Array.from({ length: repeats - 1 }, () => ids).flat();
+  const k = goals.meals - fixed.length;
+  const rate = (picked: string[]) => score(week(data, [...fixed, ...picked], store), goals);
+
+  let sets = 1;
+  for (let i = 0; i < k; i++) sets = (sets * (ids.length - i)) / (i + 1);
+  // ponytail: greedy past 5000 sets can miss the best week. Add a swap pass if plans look poor.
+  if (sets > 5000) {
+    const picked: string[] = [];
+    while (picked.length < k) {
+      const options = ids.filter((id) => !picked.includes(id)).map((id) => ({ id, s: rate([...picked, id]) }));
+      picked.push(options.reduce((a, b) => (b.s < a.s ? b : a)).id);
+    }
+    return [...fixed, ...picked];
+  }
+
   let best: string[] = [];
   let bestScore = Infinity;
-  for (const combo of combos(ids, goals.meals - fixed.length)) {
-    const candidate = [...fixed, ...combo];
-    const s = score(week(data, candidate, store), goals);
-    if (s < bestScore) [best, bestScore] = [candidate, s];
+  for (const combo of combos(ids, k)) {
+    const s = rate(combo);
+    if (s < bestScore) [best, bestScore] = [combo, s];
   }
-  return best;
+  return [...fixed, ...best];
 }

@@ -45,7 +45,8 @@ Mobile-first, 390px.
 - Planning maths is `supabase/functions/_shared/plan.ts` (exhaustive search, no LLM).
 - A planned meal is one day's dish in 4 servings, eaten by one person that day.
 - Goals and plan are stored in `localStorage`.
-- Not built: Import recipe.
+- Users add their own recipes (`/recipes/new`) from the ingredients in `src/data/kitchen.ts`; they are kept in `localStorage`.
+- Not built: Import recipe (from pasted text).
 
 ## Screens
 Goals → Compare stores → Week board → Meal detail → Swap → One-trip list → Prep mode → Pantry.

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { toProducts, type Data, type ProductRow } from "../../supabase/functions/_shared/plan.ts";
 import { ITEMS, RECIPES } from "@/data/kitchen";
+import { useRecipes } from "@/lib/app";
 import { btnInk } from "./ui";
 
 type Loaded = { data: Data; asOf: string; note: string };
@@ -30,6 +31,7 @@ async function load(): Promise<Loaded> {
 export function DataProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<Loaded | "error">();
   const [attempt, setAttempt] = useState(0);
+  const [custom] = useRecipes();
   useEffect(() => {
     load().then(setState, () => setState("error"));
   }, [attempt]);
@@ -42,7 +44,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
         <button className={btnInk} onClick={() => { setState(undefined); setAttempt(attempt + 1); }}>Try again</button>
       </>
     );
-  return <Context value={state}>{children}</Context>;
+  // skip saved recipes that use an ingredient the app no longer has
+  const own = (custom ?? []).filter((r) => Object.keys(r.uses).every((key) => key in ITEMS));
+  const data = { ...state.data, recipes: [...state.data.recipes, ...own] };
+  return <Context value={{ ...state, data }}>{children}</Context>;
 }
 
 export const useData = () => useContext(Context)!;

@@ -55,7 +55,7 @@ export default function Meal() {
 
       <ol className="space-y-2">
         {recipe.steps.map((step, i) => (
-          <li key={step} className="flex gap-2.5 text-[13px]">
+          <li key={i} className="flex gap-2.5 text-[13px]">
             <span className="flex size-[22px] flex-none items-center justify-center rounded-full bg-ink text-[11px] font-bold text-paper">{i + 1}</span>
             {step}
           </li>

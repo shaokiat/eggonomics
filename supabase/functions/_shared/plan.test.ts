@@ -46,3 +46,9 @@ test("planWeek fills every day, repeating only when the pool is small", () => {
   assert.equal(veg.length, 7);
   assert.equal(new Set(veg).size, 4);
 });
+
+test("planWeek stays fast and fills the week with many added recipes", () => {
+  const copies = Array.from({ length: 40 }, (_, i) => ({ ...RECIPES[i % RECIPES.length], id: `custom-${i}` }));
+  const ids = planWeek({ ...data, recipes: [...RECIPES, ...copies] }, { ...goals, meals: 10 }, "fairprice")!;
+  assert.equal(new Set(ids).size, 10);
+});
