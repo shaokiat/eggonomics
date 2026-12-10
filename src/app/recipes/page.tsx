@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { recipeProtein, sellsAll, SERVINGS, STORE_NAMES, usedCost, week, type Data, type Recipe, type StoreId } from "../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
-import { money } from "@/lib/app";
-import { ALERT, card, CHECK, Icon, Title } from "../ui";
+import { money, useApp, useRecipes } from "@/lib/app";
+import { ALERT, btnInk, btnLine, card, CHECK, Icon, Pill, Title } from "../ui";
 
 const STORES = ["shengsiong", "fairprice"] as StoreId[];
 
@@ -25,11 +26,20 @@ const FILTERS = {
 export default function Recipes() {
   const { data, note } = useData();
   const [on, setOn] = useState<(keyof typeof FILTERS)[]>([]);
+  const [app, saveApp] = useApp();
+  const [custom = [], saveRecipes] = useRecipes();
+  const remove = (r: Recipe) => {
+    const planned = app?.plan?.ids.includes(r.id);
+    if (!confirm(`Delete "${r.name}"?${planned ? " Your current week uses it and will be cleared." : ""}`)) return;
+    if (app && planned) saveApp({ goals: app.goals });
+    saveRecipes(custom.filter((x) => x.id !== r.id));
+  };
   const shown = data.recipes.filter((r) => on.every((f) => FILTERS[f](data, r)));
 
   return (
     <>
       <Title eyebrow={`Recipes · ${shown.length}`}>Every recipe, one trip.</Title>
+      <Link href="/recipes/new" className={btnInk}>Add your recipe</Link>
       <div className="flex flex-wrap gap-1.5">
         {(Object.keys(FILTERS) as (keyof typeof FILTERS)[]).map((f) => (
           <button
@@ -44,12 +54,14 @@ export default function Recipes() {
       </div>
       <ul className={`${card} px-3.5 py-1`}>
         {shown.length === 0 && <li className="py-3 text-sm">No recipe matches all of these.</li>}
-        {shown.map((r) => (
+        {shown.map((r) => {
+          const mine = custom.some((x) => x.id === r.id);
+          return (
           <li key={r.id} className="border-sage py-2.5 not-first:border-t">
             <details>
               <summary className="cursor-pointer list-none space-y-1.5">
                 <span className="flex justify-between gap-2">
-                  <span className="text-[15px] font-semibold">{r.name}</span>
+                  <span className="text-[15px] font-semibold">{r.name} {mine && <Pill tone="sage">Yours</Pill>}</span>
                   <span className="whitespace-nowrap text-[13px] font-bold">{Math.round(recipeProtein(data, r))}g · {Number.isFinite(perServing(data, r)) ? money(perServing(data, r)) : "no price"}</span>
                 </span>
                 <span className="flex gap-3">
@@ -67,11 +79,13 @@ export default function Recipes() {
               </summary>
               <div className="mt-2 space-y-2 text-[13px]">
                 <p className="text-ink/70">{Object.keys(r.uses).map((k) => data.items[k].label).join(", ")}</p>
-                <ol className="list-decimal pl-4">{r.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+                <ol className="list-decimal pl-4">{r.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+                {mine && <button className={`${btnLine} w-full`} onClick={() => remove(r)}>Delete recipe</button>}
               </div>
             </details>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <p className="text-center text-[11px] text-ink/70">{note}</p>
     </>

@@ -2,7 +2,7 @@
 
 // ponytail: goals and plan live on this device. Move to user_goals/plans with anonymous auth later.
 import { useMemo, useSyncExternalStore } from "react";
-import type { Goals, StoreId } from "../../supabase/functions/_shared/plan.ts";
+import type { Goals, Recipe, StoreId } from "../../supabase/functions/_shared/plan.ts";
 
 export type App = { goals: Goals; plan?: { store: StoreId; ids: string[] } };
 
@@ -19,23 +19,29 @@ const subscribe = (fn: () => void) => {
   };
 };
 
-/** `app` is undefined until the browser has loaded (server render and first paint). */
-export function useApp() {
-  const raw = useSyncExternalStore(subscribe, () => localStorage.getItem(KEY) ?? "", () => undefined);
-  const app = useMemo<App | undefined>(() => {
+/** The stored value is undefined until the browser has loaded (server render and first paint). */
+function useStored<T>(key: string, fallback: T) {
+  const raw = useSyncExternalStore(subscribe, () => localStorage.getItem(key) ?? "", () => undefined);
+  const value = useMemo<T | undefined>(() => {
     if (raw === undefined) return undefined;
     try {
-      return raw ? (JSON.parse(raw) as App) : DEFAULT;
+      return raw ? (JSON.parse(raw) as T) : fallback;
     } catch {
-      return DEFAULT;
+      return fallback;
     }
-  }, [raw]);
-  const save = (next: App) => {
-    localStorage.setItem(KEY, JSON.stringify(next));
+  }, [raw, fallback]);
+  const save = (next: T) => {
+    localStorage.setItem(key, JSON.stringify(next));
     listeners.forEach((fn) => fn());
   };
-  return [app, save] as const;
+  return [value, save] as const;
 }
+
+export const useApp = () => useStored(KEY, DEFAULT);
+
+// separate key: saving goals or a plan must never overwrite the user's recipes
+const NO_RECIPES: Recipe[] = [];
+export const useRecipes = () => useStored("eggonomics-recipes", NO_RECIPES);
 
 export const money = (n: number) => `$${n.toFixed(2)}`;
 export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
