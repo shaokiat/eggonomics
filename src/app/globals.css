@@ -46,3 +46,28 @@ h1, h2 {
   outline: 3px solid var(--color-green);
   outline-offset: 2px;
 }
+
+/* home page: one animation on load, done within 1.5s */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fill {
+  from {
+    width: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.5s ease-out backwards;
+  }
+  .fill {
+    animation: fill 0.9s 0.3s ease-out backwards;
+  }
+}

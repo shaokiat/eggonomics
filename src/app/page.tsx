@@ -105,7 +105,7 @@ export default async function Landing() {
             <p className="mt-1 text-xs text-muted">{asOf}</p>
             <ol className="mt-4 space-y-2.5">
               {home.meals.map((meal, i) => (
-                <li key={meal.name} className={`flex items-stretch overflow-hidden rounded-2xl border-[1.5px] border-ink bg-cream ${LIFT}`}>
+                <li key={meal.name} style={{ animationDelay: `${i * 0.1}s` }} className={`rise flex items-stretch overflow-hidden rounded-2xl border-[1.5px] border-ink bg-cream ${LIFT}`}>
                   <span className={`flex w-16 shrink-0 items-center justify-center py-4 font-heading text-base font-extrabold uppercase text-paper ${i === 4 ? "bg-ink" : "bg-green"}`}>
                     {["Mon", "Tue", "Wed", "Thu", "Fri"][i]}
                   </span>
@@ -122,7 +122,7 @@ export default async function Landing() {
                 <span>{Math.round(home.protein)}g protein / day</span>
                 <span>{sample.wasted} packs wasted</span>
               </p>
-              <div className="h-2 rounded-full bg-sage"><div className="h-2 w-full rounded-full bg-green" /></div>
+              <div className="h-2 rounded-full bg-sage"><div className="fill h-2 w-full rounded-full bg-green" /></div>
             </div>
           </div>
         </section>
@@ -171,7 +171,7 @@ export default async function Landing() {
                     <span className="whitespace-nowrap text-sm font-bold">{Math.round(p.grams)}g per $1</span>
                   </p>
                   <div className="h-2.5 rounded-full bg-cream/15">
-                    <div className={`h-2.5 rounded-full ${i === 0 ? "bg-green" : "bg-sage"}`} style={{ width: `${(p.grams / home.top[0].grams) * 100}%` }} />
+                    <div className={`fill h-2.5 rounded-full ${i === 0 ? "bg-green" : "bg-sage"}`} style={{ width: `${(p.grams / home.top[0].grams) * 100}%` }} />
                   </div>
                 </li>
               ))}
