@@ -10,8 +10,10 @@ const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: [
 const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {
-  title: "Eggonomics",
-  description: "A week of meals from one grocery trip in Singapore.",
+  title: "Eggonomics: a week of protein, one supermarket trip",
+  description:
+    "Set your protein goal and budget. Eggonomics plans your week from real Sheng Siong and FairPrice prices, in one shopping trip, using every pack you buy.",
+  openGraph: { title: "Eggonomics", description: "A week of protein. One supermarket trip. Zero wasted packs." },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
