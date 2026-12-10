@@ -34,13 +34,13 @@ migrations are not part of this; deploy them with the Supabase CLI.
 - Shared logic goes in `supabase/functions/_shared/` as plain TS (no Deno APIs) so `npm test` covers it.
 
 ## Design
-Mobile-first, 390px. From `md` (768px) a sidebar replaces the bottom tabs; Week, Stores and Recipes have desktop
-layouts (pages mark themselves `data-wide`), other screens stay a phone-width column.
+Mobile-first, 390px. Desktop shows the same phone layout, zoomed by `--zoom` in `globals.css` (user decision: no
+separate desktop layouts). For full-screen heights use `h-screen-fit` / `min-h-screen-fit`, not `dvh`.
 - Palette ONLY: `cream` #F4EFE3 (bg), `paper` #FFFDF7 (cards), `ink` #1F2A26 (text, buttons),
   `green` #2F6B57 (accent), `sage` #DCE6DE (tints). Tailwind's default colours are disabled.
-- Fonts: Bricolage Grotesque (`font-heading`), Inter (body), IBM Plex Mono (`font-mono`, receipt).
-- Signatures: week as stacked **tingkat** tiers; the desktop week's trip preview as a **receipt** with pack grids as
-  **egg-carton dots**. The trip screen itself is a tick-off shopping list (ticks kept in `localStorage`).
+- Fonts: Bricolage Grotesque (`font-heading`), Inter (body), IBM Plex Mono (`font-mono`, prep times).
+- Signatures: week as stacked **tingkat** tiers; the trip screen is a tick-off shopping list (ticks kept in
+  `localStorage`).
 
 ## Current state
 - Screens follow the design mockup (a private canvas; ask the owner for access).
