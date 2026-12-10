@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Icon } from "./ui";
 
 const TABS = [
-  ["/", "Week", "M4 5h16v3H4zM4 11h16v3H4zM4 17h16v3H4z"],
+  ["/week", "Week", "M4 5h16v3H4zM4 11h16v3H4zM4 17h16v3H4z"],
   ["/recipes", "Recipes", "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"],
   ["/protein", "Protein", "M6 20V10M12 20V4M18 20v-7"],
   ["/pantry", "Pantry", "M4 7h16v13H4zM4 11h16M9 4h6"],

@@ -1,6 +1,6 @@
 "use client";
 
-import { eligible, recipeProtein, week } from "../../../supabase/functions/_shared/plan.ts";
+import { eligible, recipeProtein, week } from "../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
 import { money, qty, useApp } from "@/lib/app";
 import { btnInk, card, Eyebrow, NoPlan, Pill, Title } from "../ui";

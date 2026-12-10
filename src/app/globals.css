@@ -18,10 +18,8 @@
   --zoom: 1;
 }
 @media (min-width: 768px) {
-  :root {
+  .phone {
     --zoom: 1.2;
-  }
-  body {
     zoom: var(--zoom);
   }
 }

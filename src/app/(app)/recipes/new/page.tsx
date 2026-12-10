@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { SERVINGS } from "../../../../supabase/functions/_shared/plan.ts";
+import { SERVINGS } from "../../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../../data";
 import { useRecipes } from "@/lib/app";
 import { Back, btnInk, btnLine, card, Title } from "../../ui";

@@ -1,6 +1,6 @@
 "use client";
 
-import { STORE_NAMES } from "../../../supabase/functions/_shared/plan.ts";
+import { STORE_NAMES } from "../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
 import { useApp } from "@/lib/app";
 

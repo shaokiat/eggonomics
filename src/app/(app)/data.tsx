@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { toProducts, type Data, type ProductRow } from "../../supabase/functions/_shared/plan.ts";
+import { toProducts, type Data, type ProductRow } from "../../../supabase/functions/_shared/plan.ts";
 import { ITEMS, RECIPES } from "@/data/kitchen";
 import { useRecipes } from "@/lib/app";
 import { btnInk } from "./ui";

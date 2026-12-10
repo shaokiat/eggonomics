@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { recipeProtein, sellsAll, soloCost, STORE_NAMES, type Data, type Recipe, type StoreId } from "../../../supabase/functions/_shared/plan.ts";
+import { recipeProtein, sellsAll, soloCost, STORE_NAMES, type Data, type Recipe, type StoreId } from "../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
 import { money, useApp, useRecipes } from "@/lib/app";
 import { ALERT, btnInk, btnLine, card, CHECK, Icon, Pill, Title } from "../ui";

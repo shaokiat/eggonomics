@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
-import { planWeek, STORE_NAMES, week, type StoreId } from "../../../supabase/functions/_shared/plan.ts";
+import { planWeek, STORE_NAMES, week, type StoreId } from "../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
 import { money, useApp, useBasket } from "@/lib/app";
 import { Back, btnInk, btnLine, card, NoPlan, Pill, Title } from "../ui";
@@ -58,7 +58,7 @@ export default function Compare() {
             onClick={() => {
               save({ goals, plan: { store: o.store, ids: o.ids } });
               saveBasket([]); // new week, empty basket
-              router.push("/");
+              router.push("/week");
             }}
             className={`w-full ${i === 0 ? btnInk : btnLine}`}
           >

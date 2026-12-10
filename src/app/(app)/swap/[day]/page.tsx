@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import { eligible, recipeProtein, week } from "../../../../supabase/functions/_shared/plan.ts";
+import { eligible, recipeProtein, week } from "../../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../../data";
 import { dayName, money, useApp } from "@/lib/app";
 import { Back, btnInk, card, CHECK, Icon, NoPlan, Pill, Title } from "../../ui";
@@ -84,7 +84,7 @@ export default function Swap() {
             className={`mt-auto ${btnInk}`}
             onClick={() => {
               save({ goals, plan: { ...plan, ids: choice.ids } });
-              router.push("/");
+              router.push("/week");
             }}
           >
             Swap it in

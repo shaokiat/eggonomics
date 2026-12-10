@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { dishCost, recipeProtein, SERVINGS, week } from "../../../../supabase/functions/_shared/plan.ts";
+import { dishCost, recipeProtein, SERVINGS, week } from "../../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../../data";
 import { dayName, money, qty, useApp } from "@/lib/app";
 import { Back, btnInk, btnLine, card, NoPlan, Pill, Title } from "../../ui";
@@ -21,7 +21,7 @@ export default function Meal() {
 
   return (
     <>
-      <Back href="/" label="Back to week" />
+      <Back href="/week" label="Back to week" />
       <Title eyebrow={dayName(day)}>{recipe.name}</Title>
       <div className="flex flex-wrap gap-1.5">
         <Pill tone="green">{Math.round(recipeProtein(data, recipe))}g protein</Pill>

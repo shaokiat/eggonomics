@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { SECTIONS, sellsAll, STORE_NAMES, week, type StoreId } from "../../../supabase/functions/_shared/plan.ts";
+import { SECTIONS, sellsAll, STORE_NAMES, week, type StoreId } from "../../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
 import { money, useApp, useBasket } from "@/lib/app";
 import { Back, btnInk, btnLine, card, CHECK, Eyebrow, Icon, NoPlan } from "../ui";
@@ -26,7 +26,7 @@ export default function Trip() {
 
   return (
     <div className="-mx-5 -mt-5 -mb-28 flex h-screen-fit flex-col gap-3.5 p-5">
-      <Back href="/" label="Back to week">
+      <Back href="/week" label="Back to week">
         <h1 className="text-2xl font-extrabold tracking-tight text-ink">{STORE_NAMES[plan.store]} list</h1>
         <span className="block text-[13px] font-normal">{plan.ids.length} meals · online prices as of {asOf}</span>
       </Back>

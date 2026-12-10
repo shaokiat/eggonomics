@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import type { Goals } from "../../../supabase/functions/_shared/plan.ts";
+import type { Goals } from "../../../../supabase/functions/_shared/plan.ts";
 import { useApp, type App } from "@/lib/app";
 
 const chip = "rounded-xl border-[1.5px] border-paper text-sm font-semibold aria-pressed:bg-paper aria-pressed:text-ink";
