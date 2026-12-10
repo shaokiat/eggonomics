@@ -18,6 +18,11 @@ packs used fully.
 - `npm test` — Node's test runner over `supabase/functions/**/*.test.ts` (pack parsing and planning maths)
 - `npx deno check --node-modules-dir=none --no-lock supabase/functions/*/index.ts` — type-check Edge Functions
 
+## Deploy
+Vercel project `eggonomics` (https://eggonomics-sage.vercel.app) is connected to GitHub: every push or
+merge to `main` deploys production; other branches get preview deployments. Edge Functions and
+migrations are not part of this; deploy them with the Supabase CLI.
+
 ## Rules
 - Secrets live only in Supabase secrets (Edge Function secrets; Vault for pg_cron). Never in the repo,
   `NEXT_PUBLIC_*`, or Vercel (locally: gitignored `.env.local`, uploaded with `supabase secrets set`). The browser gets only the project URL and publishable key. The repo is public.
