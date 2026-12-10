@@ -68,8 +68,8 @@ export default async function Landing() {
 
   return (
     <div className="overflow-x-clip">
-      <header className={`${WRAP} flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5`}>
-        <Link href="/" className="flex items-center gap-2 font-heading text-[26px] font-extrabold text-green">
+      <header className={`${WRAP} flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-5 md:gap-x-6`}>
+        <Link href="/" className="flex items-center gap-2 font-heading text-[22px] font-extrabold text-green md:text-[26px]">
           <Egg className="h-7 w-6" />
           eggonomics
         </Link>
@@ -85,7 +85,7 @@ export default async function Landing() {
         <section className={`${WRAP} ${SPLIT} items-center gap-12 py-8 md:py-14`}>
           <div className="space-y-6">
             <p className={`${EYEBROW} text-green`}>For meal preppers in Singapore</p>
-            <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">A week of protein. One supermarket trip.</h1>
+            <h1 className="text-balance text-5xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">A week of protein. One supermarket trip.</h1>
             <p className="max-w-[46ch] text-lg text-muted">
               Set your protein goal and budget. Eggonomics plans the week from real Sheng Siong and FairPrice prices, and uses up the packs you buy.
             </p>
