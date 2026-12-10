@@ -39,7 +39,8 @@ layouts (pages mark themselves `data-wide`), other screens stay a phone-width co
 - Palette ONLY: `cream` #F4EFE3 (bg), `paper` #FFFDF7 (cards), `ink` #1F2A26 (text, buttons),
   `green` #2F6B57 (accent), `sage` #DCE6DE (tints). Tailwind's default colours are disabled.
 - Fonts: Bricolage Grotesque (`font-heading`), Inter (body), IBM Plex Mono (`font-mono`, receipt).
-- Signatures: week as stacked **tingkat** tiers; trip list as a **receipt**; pack grids as **egg-carton dots**.
+- Signatures: week as stacked **tingkat** tiers; the desktop week's trip preview as a **receipt** with pack grids as
+  **egg-carton dots**. The trip screen itself is a tick-off shopping list (ticks kept in `localStorage`).
 
 ## Current state
 - Screens follow the design mockup (a private canvas; ask the owner for access).

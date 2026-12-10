@@ -55,3 +55,7 @@ export const goalLabels = (g: Goals) => [
   ...(g.noSeafood ? ["No seafood"] : []),
   `${g.meals} meals`,
 ];
+
+// what is already in the basket on the shopping list
+const NOTHING: string[] = [];
+export const useBasket = () => useStored("eggonomics-basket", NOTHING);

@@ -4,13 +4,14 @@ import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { planWeek, recipeProtein, STORE_NAMES, week, type StoreId } from "../../../supabase/functions/_shared/plan.ts";
 import { useData } from "../data";
-import { dayName, goalLabels, money, useApp } from "@/lib/app";
+import { dayName, goalLabels, money, useApp, useBasket } from "@/lib/app";
 import { Back, btnInk, btnLine, card, NoPlan, Pill, Title } from "../ui";
 
 export default function Compare() {
   const { data, note } = useData();
   const [app, save] = useApp();
   const router = useRouter();
+  const [, saveBasket] = useBasket();
   const options = useMemo(() => {
     if (!app) return [];
     const { goals } = app;
@@ -76,6 +77,7 @@ export default function Compare() {
           <button
             onClick={() => {
               save({ goals, plan: { store: o.store, ids: o.ids } });
+              saveBasket([]); // new week, empty basket
               router.push("/");
             }}
             className={`mt-auto w-full ${i === 0 ? btnInk : btnLine}`}
